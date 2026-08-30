@@ -1,1140 +1,588 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Academic profile of Donghyun Choi, Associate Professor of Supply Chain Management at Chung-Ang University and Director of the VCSC Lab.">
-  <meta name="author" content="Donghyun Choi">
-  <meta name="theme-color" content="#13243a">
-  <title>Donghyun Choi | Supply Chain Management</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f4f6f8;
-      --surface: #ffffff;
-      --surface-soft: #eef2f5;
-      --text: #192433;
-      --muted: #657184;
-      --line: #dce2e8;
-      --brand: #173f68;
-      --brand-2: #276a74;
-      --accent: #b47a3c;
-      --shadow: 0 18px 50px rgba(20, 37, 56, 0.10);
-      --radius-lg: 26px;
-      --radius-md: 17px;
-      --max: 1180px;
-    }
-
-    html[data-theme="dark"] {
-      --bg: #0e151d;
-      --surface: #15202b;
-      --surface-soft: #1b2936;
-      --text: #eef3f7;
-      --muted: #a9b4c0;
-      --line: #2e3c49;
-      --brand: #83b8e8;
-      --brand-2: #75c4c3;
-      --accent: #e2aa6d;
-      --shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-      transition: background .25s ease, color .25s ease;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: 450px;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 85% 5%, color-mix(in srgb, var(--brand-2) 16%, transparent), transparent 30%),
-        radial-gradient(circle at 10% 8%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 28%);
-    }
-    a { color: inherit; }
-    button, input, select { font: inherit; }
-    img { max-width: 100%; }
-    [hidden] { display: none !important; }
-
-    .skip-link {
-      position: fixed;
-      left: 12px;
-      top: -60px;
-      z-index: 1000;
-      padding: 10px 14px;
-      background: var(--text);
-      color: var(--surface);
-      border-radius: 8px;
-      transition: top .2s ease;
-    }
-    .skip-link:focus { top: 12px; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    .nav-wrap {
-      width: min(var(--max), calc(100% - 34px));
-      min-height: 70px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: -.02em;
-    }
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      color: #fff;
-      background: linear-gradient(135deg, #173f68, #28767d);
-      box-shadow: 0 8px 20px rgba(23, 63, 104, .22);
-      font-family: "Source Serif 4", serif;
-      font-size: 18px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 23px;
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--brand); }
-    .nav-actions { display: flex; gap: 8px; }
-    .icon-button, .menu-button {
-      width: 39px;
-      height: 39px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      background: var(--surface);
-      cursor: pointer;
-    }
-    .icon-button:hover, .menu-button:hover { border-color: var(--brand); color: var(--brand); }
-    .menu-button { display: none; }
-
-    main { overflow: hidden; }
-    .container { width: min(var(--max), calc(100% - 34px)); margin: 0 auto; }
-    .hero {
-      padding: 84px 0 58px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr);
-      gap: 54px;
-      align-items: center;
-    }
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--brand-2);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; }
-    h1 {
-      max-width: 820px;
-      margin: 0;
-      font-size: clamp(46px, 7vw, 82px);
-      line-height: .98;
-      letter-spacing: -.055em;
-    }
-    .hero-role {
-      margin: 22px 0 0;
-      color: var(--brand);
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: clamp(21px, 3vw, 29px);
-      font-weight: 600;
-    }
-    .hero-copy {
-      max-width: 760px;
-      margin: 20px 0 0;
-      color: var(--muted);
-      font-size: 16.5px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
-    .button {
-      min-height: 45px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 0 17px;
-      border: 1px solid transparent;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .button-primary { color: #fff; background: linear-gradient(135deg, #173f68, #276a74); }
-    .button-secondary { color: var(--text); border-color: var(--line); background: var(--surface); }
-    .button:hover { transform: translateY(-1px); }
-
-    .profile-card {
-      position: relative;
-      min-height: 390px;
-      padding: 29px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .profile-card::after {
-      content: "";
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      right: -92px;
-      bottom: -92px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 17%, transparent), color-mix(in srgb, var(--brand-2) 19%, transparent));
-    }
-    .avatar {
-      width: 105px;
-      height: 105px;
-      display: grid;
-      place-items: center;
-      border-radius: 29px;
-      color: #fff;
-      background: linear-gradient(135deg, #173f68, #28767d);
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 38px;
-      font-weight: 700;
-      box-shadow: 0 18px 40px rgba(23, 63, 104, .24);
-    }
-    .profile-meta { position: relative; z-index: 2; }
-    .profile-meta strong { display: block; margin-bottom: 8px; font-size: 14px; }
-    .profile-meta p { margin: 0; color: var(--muted); font-size: 13.5px; }
-    .profile-links { position: relative; z-index: 2; display: grid; gap: 9px; margin-top: 24px; }
-    .profile-links a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .profile-links a:hover { border-color: var(--brand); color: var(--brand); }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 54px;
-    }
-    .metric {
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-    }
-    .metric strong { display: block; color: var(--brand); font-size: 23px; line-height: 1.1; }
-    .metric span { display: block; margin-top: 7px; color: var(--muted); font-size: 12.5px; }
-
-    .section { padding: 76px 0; }
-    .section.alt { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface-soft) 70%, transparent); }
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(220px, .6fr) minmax(0, 1.4fr);
-      gap: 55px;
-      align-items: end;
-      margin-bottom: 34px;
-    }
-    .section-heading h2 {
-      margin: 0;
-      font-size: clamp(34px, 4vw, 51px);
-      line-height: 1.02;
-      letter-spacing: -.035em;
-    }
-    .section-heading p { max-width: 720px; margin: 0; color: var(--muted); }
-
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
-    }
-    .research-card {
-      position: relative;
-      padding: 27px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-    }
-    .research-card::before {
-      content: attr(data-index);
-      position: absolute;
-      right: 18px;
-      top: 13px;
-      color: color-mix(in srgb, var(--brand) 12%, transparent);
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 70px;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .research-card h3 { position: relative; max-width: 75%; margin: 0 0 12px; font-size: 24px; line-height: 1.16; }
-    .research-card p { position: relative; margin: 0; color: var(--muted); font-size: 14px; }
-    .tag-list { position: relative; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 28px;
-      padding: 4px 10px;
-      border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line));
-      border-radius: 999px;
-      color: var(--brand);
-      background: color-mix(in srgb, var(--brand) 6%, transparent);
-      font-size: 11.5px;
-      font-weight: 650;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .project-card {
-      padding: 23px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-    }
-    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-    .status {
-      padding: 4px 8px;
-      border-radius: 999px;
-      color: var(--brand-2);
-      background: color-mix(in srgb, var(--brand-2) 10%, transparent);
-      font-size: 10.5px;
-      font-weight: 750;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-    }
-    .project-year { color: var(--muted); font-size: 12px; }
-    .project-card h3 { margin: 17px 0 10px; font-size: 21px; line-height: 1.2; }
-    .project-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
-    .project-card .method { margin-top: 17px; color: var(--brand); font-size: 11.5px; font-weight: 700; }
-
-    .publication-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 170px;
-      gap: 11px;
-      margin-bottom: 17px;
-    }
-    .field {
-      width: 100%;
-      min-height: 45px;
-      padding: 0 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      outline: none;
-      color: var(--text);
-      background: var(--surface);
-    }
-    .field:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent); }
-    .publication-list { display: grid; gap: 12px; }
-    .publication {
-      display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
-      gap: 20px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-    }
-    .pub-year { color: var(--brand); font-family: "Source Serif 4", Georgia, serif; font-size: 25px; font-weight: 700; }
-    .pub-type { margin-top: 2px; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-    .pub-title { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 20px; font-weight: 650; line-height: 1.25; }
-    .pub-authors { margin-top: 8px; color: var(--muted); font-size: 13px; }
-    .author-me { color: var(--brand); font-weight: 750; }
-    .pub-journal { margin-top: 6px; font-size: 13px; }
-    .pub-coauthors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
-    .coauthor-chip {
-      padding: 3px 8px;
-      border-radius: 999px;
-      color: var(--brand-2);
-      background: color-mix(in srgb, var(--brand-2) 8%, transparent);
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-    .empty-state { padding: 35px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius-md); }
-
-    .collaboration-layout {
-      display: grid;
-      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-      gap: 18px;
-      align-items: start;
-    }
-    .collaboration-note, .collaborator-panel {
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-    }
-    .collaboration-note h3 { margin: 0 0 11px; font-size: 25px; }
-    .collaboration-note p { margin: 0; color: var(--muted); font-size: 14px; }
-    .method-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .collaborator-panel h3 { margin: 0 0 17px; font-size: 24px; }
-    .collaborator-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .collaborator-card {
-      padding: 15px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: var(--surface-soft);
-    }
-    .collaborator-card strong { display: block; font-size: 14px; }
-    .collaborator-card span { color: var(--muted); font-size: 11.5px; }
-    .collaborator-card button {
-      margin-top: 9px;
-      padding: 0;
-      border: 0;
-      color: var(--brand);
-      background: transparent;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .timeline { position: relative; display: grid; gap: 14px; }
-    .timeline::before { content: ""; position: absolute; left: 118px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
-    .timeline-item { display: grid; grid-template-columns: 95px minmax(0, 1fr); gap: 44px; }
-    .timeline-year { color: var(--muted); font-size: 12px; font-weight: 700; }
-    .timeline-content { position: relative; padding: 0 0 19px; }
-    .timeline-content::before {
-      content: "";
-      position: absolute;
-      left: -27px;
-      top: 7px;
-      width: 9px;
-      height: 9px;
-      border: 3px solid var(--bg);
-      border-radius: 50%;
-      background: var(--brand);
-      box-shadow: 0 0 0 1px var(--brand);
-    }
-    .timeline-content strong { display: block; font-size: 14px; }
-    .timeline-content span { color: var(--muted); font-size: 13px; }
-
-    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
-    .simple-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
-    .simple-card h3 { margin: 0 0 13px; font-size: 23px; }
-    .simple-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
-    .simple-card li + li { margin-top: 8px; }
-
-    .contact-card {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 30px;
-      padding: 36px;
-      border-radius: var(--radius-lg);
-      color: #f5f8fb;
-      background: linear-gradient(135deg, #132f4d, #1f5d66);
-      box-shadow: var(--shadow);
-    }
-    .contact-card h2 { margin: 0; color: #fff; font-size: clamp(35px, 5vw, 55px); line-height: 1; }
-    .contact-card p { max-width: 640px; margin: 17px 0 0; color: rgba(245, 248, 251, .75); }
-    .contact-list { display: grid; gap: 10px; align-content: center; }
-    .contact-list a { padding: 11px 13px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; color: #fff; text-decoration: none; font-size: 13px; }
-    .contact-list a:hover { background: rgba(255,255,255,.08); }
-
-    footer { padding: 33px 0 45px; color: var(--muted); font-size: 12px; }
-    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgba(8, 16, 25, .68);
-    }
-    .modal-card {
-      width: min(560px, 100%);
-      max-height: 80vh;
-      overflow: auto;
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .modal-head { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
-    .modal-head h3 { margin: 0; font-size: 26px; }
-    .modal-close { border: 0; background: transparent; color: var(--muted); font-size: 26px; cursor: pointer; }
-    .modal-list { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    .modal-list li { padding: 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
-
-    @media (max-width: 980px) {
-      .nav-links { display: none; position: absolute; left: 17px; right: 17px; top: 65px; padding: 16px; flex-direction: column; align-items: stretch; gap: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 9px 10px; }
-      .menu-button { display: grid; }
-      .hero { grid-template-columns: 1fr; }
-      .profile-card { min-height: 320px; }
-      .metrics { grid-template-columns: repeat(2, 1fr); }
-      .section-heading { grid-template-columns: 1fr; gap: 14px; }
-      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .collaboration-layout { grid-template-columns: 1fr; }
-      .contact-card { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 680px) {
-      .nav-wrap, .container { width: min(100% - 24px, var(--max)); }
-      .brand span:last-child { display: none; }
-      .hero { padding-top: 56px; gap: 32px; }
-      h1 { font-size: clamp(44px, 17vw, 65px); }
-      .hero-copy { font-size: 15px; }
-      .metrics, .research-grid, .portfolio-grid, .two-column, .collaborator-grid { grid-template-columns: 1fr; }
-      .section { padding: 58px 0; }
-      .publication-toolbar { grid-template-columns: 1fr; }
-      .publication { grid-template-columns: 1fr; gap: 8px; }
-      .timeline::before { left: 8px; }
-      .timeline-item { grid-template-columns: 1fr; gap: 7px; padding-left: 30px; }
-      .timeline-content::before { left: -27px; }
-      .contact-card { padding: 26px; }
-      .footer-row { flex-direction: column; }
-    }
-
-    @media print {
-      .site-header, .hero-actions, .publication-toolbar, .icon-button, .menu-button, .collaborator-card button { display: none !important; }
-      body, .section.alt { background: #fff !important; color: #111 !important; }
-      .hero { padding-top: 25px; }
-      .profile-card, .research-card, .project-card, .publication, .simple-card, .collaboration-note, .collaborator-panel { box-shadow: none; break-inside: avoid; }
-      .section { padding: 35px 0; }
-    }
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Donghyun Choi",
-    "jobTitle": "Associate Professor of Supply Chain Management",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Chung-Ang University"
-    },
-    "worksFor": {
-      "@type": "Organization",
-      "name": "VCSC Lab"
-    },
-    "email": "mailto:dchoi@cau.ac.kr",
-    "sameAs": [
-      "https://scholar.google.com/citations?user=SmdEw-MAAAAJ&hl=en",
-      "https://sites.google.com/view/scmda/home"
-    ]
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donghyun Choi — Associate Professor, Chung-Ang University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a18;
+    --ink-soft:#4a4844;
+    --ink-faint:#8a877f;
+    --paper:#fbfaf7;
+    --paper-2:#f3f1ea;
+    --line:#e0ddd3;
+    --accent:#5a5136;      /* muted olive-bronze, restrained */
+    --accent-deep:#3d3720;
+    --maxw:1080px;
   }
-  </script>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  h1,h2,h3,.serif{font-family:'Newsreader',Georgia,serif}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,247,.88);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:14px 28px;gap:24px;flex-wrap:wrap;
+  }
+  .brand{font-family:'Newsreader',serif;font-size:20px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+  .brand span{color:var(--ink-faint);font-size:13px;font-weight:400;font-family:'Inter',sans-serif;margin-left:10px}
+  nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
+  nav a{
+    text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:.06em;padding:4px 0;
+    border-bottom:1.5px solid transparent;transition:color .18s,border-color .18s;
+  }
+  nav a:hover,nav a.active{color:var(--accent-deep);border-color:var(--accent)}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:14px;
+  }
+  h2.section-title{font-size:30px;font-weight:600;line-height:1.15;margin-bottom:28px;letter-spacing:-.01em}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:76px 0 60px;display:grid;grid-template-columns:1fr;gap:8px}
+  .hero h1{font-size:clamp(40px,7vw,64px);font-weight:500;line-height:1.02;letter-spacing:-.02em}
+  .hero .role{font-size:19px;color:var(--ink-soft);margin-top:18px;max-width:52ch}
+  .hero .affil{font-size:15px;color:var(--ink-faint);margin-top:6px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:500;text-decoration:none;
+    padding:10px 18px;border-radius:2px;border:1px solid var(--accent);
+    color:var(--accent-deep);background:transparent;transition:background .18s,color .18s;
+  }
+  .btn:hover{background:var(--accent);color:var(--paper)}
+  .btn.solid{background:var(--accent-deep);color:var(--paper);border-color:var(--accent-deep)}
+  .btn.solid:hover{background:var(--accent)}
+
+  .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .chip{
+    font-size:13px;color:var(--ink-soft);background:var(--paper-2);
+    border:1px solid var(--line);border-radius:2px;padding:5px 12px;
+  }
+
+  /* ---------- TWO-COL BLOCKS ---------- */
+  .stack{display:grid;gap:26px}
+  .row{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:start}
+  .row .when{font-size:14px;color:var(--ink-faint);padding-top:2px;font-variant-numeric:tabular-nums}
+  .row .what h3{font-size:18px;font-weight:600;line-height:1.3}
+  .row .what .sub{font-size:14.5px;color:var(--ink-soft);margin-top:3px}
+  .row .what .note{font-size:14px;color:var(--ink-faint);font-style:italic;margin-top:4px}
+  @media(max-width:640px){.row{grid-template-columns:1fr;gap:4px}.row .when{padding-top:0}}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub-toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+  .pub-toolbar .count{font-size:14px;color:var(--ink-faint)}
+  .filter-group{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .filter{
+    font-size:13px;font-weight:500;padding:5px 13px;border-radius:2px;cursor:pointer;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);transition:.15s;
+  }
+  .filter:hover{border-color:var(--accent)}
+  .filter.active{background:var(--accent-deep);color:var(--paper);border-color:var(--accent-deep)}
+  .pub-year{margin-top:30px}
+  .pub-year .yr{
+    font-family:'Newsreader',serif;font-size:22px;font-weight:600;color:var(--accent-deep);
+    padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:14px;
+  }
+  .pub{padding:11px 0;border-bottom:1px solid #efece3;display:flex;gap:14px}
+  .pub:last-child{border-bottom:none}
+  .pub .tag{
+    flex:none;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.05em;
+    text-transform:uppercase;padding:2px 7px;border-radius:2px;height:fit-content;
+  }
+  .pub .tag.intl{background:#e8ece4;color:#4d5a3c}
+  .pub .tag.kor{background:#efe9dc;color:#6d5f38}
+  .pub .meta .title{font-size:15.5px;font-weight:500;line-height:1.4}
+  .pub .meta .authors{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .pub .meta .venue{font-size:14px;color:var(--ink-faint);font-style:italic;margin-top:1px}
+  .pub-note{font-size:13.5px;color:var(--ink-faint);margin-top:18px;padding:14px;background:var(--paper-2);border-radius:3px;border:1px solid var(--line)}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-year{margin-bottom:22px}
+  .proj-year .yr{font-family:'Newsreader',serif;font-size:18px;font-weight:600;color:var(--accent-deep);margin-bottom:8px}
+  .proj-year ul{list-style:none}
+  .proj-year li{font-size:14.5px;color:var(--ink-soft);padding:4px 0 4px 18px;position:relative;line-height:1.5}
+  .proj-year li::before{content:"—";position:absolute;left:0;color:var(--ink-faint)}
+  details.proj-more{margin-top:8px}
+  details.proj-more summary{
+    cursor:pointer;font-size:14px;font-weight:500;color:var(--accent-deep);
+    list-style:none;padding:8px 0;user-select:none;
+  }
+  details.proj-more summary::-webkit-details-marker{display:none}
+  details.proj-more summary::before{content:"+ ";font-weight:600}
+  details.proj-more[open] summary::before{content:"– "}
+
+  /* ---------- SERVICE / BOOKS ---------- */
+  .service-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:720px){.service-grid{grid-template-columns:1fr;gap:32px}}
+  .svc h3{font-size:16px;font-weight:600;margin-bottom:12px;color:var(--accent-deep)}
+  .svc ul{list-style:none}
+  .svc li{font-size:14.5px;color:var(--ink-soft);padding:6px 0;border-bottom:1px solid #efece3;line-height:1.45}
+  .svc li:last-child{border-bottom:none}
+  .svc li strong{color:var(--ink);font-weight:600}
+
+  .book{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #efece3}
+  .book:last-child{border-bottom:none}
+  .book .spine{flex:none;width:6px;border-radius:3px;background:var(--accent)}
+  .book .bd .t{font-size:15.5px;font-weight:600;font-family:'Newsreader',serif}
+  .book .bd .a{font-size:14px;color:var(--ink-soft);margin-top:3px}
+  .book .bd .p{font-size:13.5px;color:var(--ink-faint);margin-top:2px;font-style:italic}
+
+  /* ---------- NEWS ---------- */
+  .news-empty{
+    font-size:14.5px;color:var(--ink-faint);padding:22px;text-align:center;
+    background:var(--paper-2);border:1px dashed var(--line);border-radius:4px;
+  }
+  .news-item{padding:14px 0;border-bottom:1px solid #efece3}
+  .news-item:last-child{border-bottom:none}
+  .news-item .nt{font-size:15.5px;font-weight:500}
+  .news-item .nm{font-size:13.5px;color:var(--ink-faint);margin-top:2px}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  #contact .stack{max-width:620px}
+  .contact-line{display:flex;gap:14px;font-size:15px;padding:9px 0;border-bottom:1px solid #efece3}
+  .contact-line .k{width:110px;flex:none;color:var(--ink-faint);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+  .contact-line a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--line)}
+  .contact-line a:hover{border-color:var(--accent)}
+  footer{border-top:1px solid var(--line);padding:30px 28px;text-align:center;color:var(--ink-faint);font-size:13px}
+  ::selection{background:#e3decb}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="#top" aria-label="Donghyun Choi home">
-        <span class="brand-mark" aria-hidden="true">DC</span>
-        <span>Donghyun Choi</span>
-      </a>
-
-      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#publications">Publications</a>
-        <a href="#collaboration">Collaboration</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="icon-button" id="printButton" type="button" title="Print or save as PDF" aria-label="Print or save as PDF">⎙</button>
-        <button class="icon-button" id="themeButton" type="button" title="Toggle color theme" aria-label="Toggle color theme">◐</button>
-        <button class="menu-button" id="menuButton" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <div class="container" id="top">
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Supply Chain · Logistics · Network Analytics</p>
-          <h1 id="page-title">Donghyun Choi</h1>
-          <p class="hero-role">Associate Professor of Supply Chain Management</p>
-          <p class="hero-copy">
-            I study how supply-chain structure, network position, logistics infrastructure, and policy design shape operational performance, resilience, and value creation. My work integrates supply chain management with social network analysis, efficiency analysis, computational text analysis, and transport-policy research.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#research">Explore research</a>
-            <a class="button button-secondary" href="https://scholar.google.com/citations?user=SmdEw-MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-            <a class="button button-secondary" href="mailto:dchoi@cau.ac.kr">Email</a>
-          </div>
-        </div>
-
-        <aside class="profile-card" aria-label="Academic affiliation and links">
-          <div class="avatar" aria-label="Initials DC">DC</div>
-          <div class="profile-meta">
-            <strong>Department of International Logistics</strong>
-            <p>Chung-Ang University<br>Director, VCSC Lab<br>Seoul, Republic of Korea</p>
-            <div class="profile-links">
-              <a href="https://sites.google.com/view/scmda/home" target="_blank" rel="noopener"><span>VCSC Lab</span><span>↗</span></a>
-              <a href="https://sites.google.com/view/scmda/projects" target="_blank" rel="noopener"><span>Research projects</span><span>↗</span></a>
-              <a href="mailto:dchoi@cau.ac.kr"><span>dchoi@cau.ac.kr</span><span>→</span></a>
-            </div>
-          </div>
-        </aside>
-      </section>
-
-      <section class="metrics" aria-label="Profile highlights">
-        <div class="metric"><strong>SCM</strong><span>Core disciplinary field</span></div>
-        <div class="metric"><strong>SNA</strong><span>Network structure and position</span></div>
-        <div class="metric"><strong>DEA</strong><span>Efficiency and productivity</span></div>
-        <div class="metric"><strong>Policy</strong><span>Airports, ports, and logistics systems</span></div>
-      </section>
-    </div>
-
-    <section class="section alt" id="research">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Research agenda</p>
-            <h2>Integrated research programs</h2>
-          </div>
-          <p>
-            The research agenda is organized around structural explanation rather than isolated industry cases. Each program links a managerial or policy problem to an explicit network, operational, or institutional mechanism.
-          </p>
-        </div>
-        <div class="research-grid" id="researchGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="portfolio">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Current and recent work</p>
-            <h2>Research portfolio</h2>
-          </div>
-          <p>
-            Selected streams combine empirical publication projects with applied research for logistics and transport organizations. Items are presented by analytical purpose and method so the portfolio can be understood beyond project titles.
-          </p>
-        </div>
-        <div class="portfolio-grid" id="projectGrid"></div>
-      </div>
-    </section>
-
-    <section class="section alt" id="publications">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Selected outputs</p>
-            <h2>Publications</h2>
-          </div>
-          <p>
-            Author names are stored as structured data. Donghyun Choi is highlighted automatically, and all other authors are converted into co-author links and collaboration records.
-          </p>
-        </div>
-
-        <div class="publication-toolbar" role="search">
-          <input class="field" id="publicationSearch" type="search" placeholder="Search title, journal, topic, or co-author" aria-label="Search publications">
-          <select class="field" id="publicationYear" aria-label="Filter publications by year">
-            <option value="all">All years</option>
-          </select>
-        </div>
-
-        <div class="publication-list" id="publicationList" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="section" id="collaboration">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Co-authorship</p>
-            <h2>Research collaboration</h2>
-          </div>
-          <p>
-            The collaborator directory is generated from publication metadata. Adding a publication or author in the data block at the end of this file updates both the publication record and the co-author section.
-          </p>
-        </div>
-
-        <div class="collaboration-layout">
-          <div class="collaboration-note">
-            <h3>Methods and collaboration areas</h3>
-            <p>
-              Collaboration is especially relevant where supply-chain theory can be connected with network science, transport economics, operations analytics, bibliometrics, and industry-level institutional knowledge.
-            </p>
-            <div class="method-cloud" id="methodCloud"></div>
-          </div>
-          <div class="collaborator-panel">
-            <h3>Co-authors in selected publications</h3>
-            <div class="collaborator-grid" id="collaboratorGrid"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="experience">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Academic profile</p>
-            <h2>Experience and education</h2>
-          </div>
-          <p>
-            Academic appointments span supply chain management, air transportation, logistics, and operations education in Korea and the United States.
-          </p>
-        </div>
-
-        <div class="two-column">
-          <article class="simple-card">
-            <h3>Appointments</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-year">Present</div>
-                <div class="timeline-content"><strong>Associate Professor</strong><span>Department of International Logistics, Chung-Ang University · Director, VCSC Lab</span></div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-year">2013–2023</div>
-                <div class="timeline-content"><strong>Associate / Assistant Professor</strong><span>School of Air Transport, Transportation &amp; Logistics, Korea Aerospace University</span></div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-year">2012–2013</div>
-                <div class="timeline-content"><strong>Visiting Assistant Professor</strong><span>Kansas State University, United States</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="simple-card">
-            <h3>Education</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-year">2008–2012</div>
-                <div class="timeline-content"><strong>Ph.D., Business Administration</strong><span>Supply Chain &amp; Operations Management · University of Nebraska–Lincoln</span></div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-year">2004–2006</div>
-                <div class="timeline-content"><strong>M.A.</strong><span>Yonsei University, Seoul</span></div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-year">2000–2004</div>
-                <div class="timeline-content"><strong>B.A.</strong><span>Yonsei University, Seoul</span></div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="two-column">
-          <article class="simple-card">
-            <h3>Teaching</h3>
-            <ul>
-              <li>Global Supply Chain Management</li>
-              <li>Logistics Systems and Supply Chain Management</li>
-              <li>Research methods for logistics and supply-chain analytics</li>
-            </ul>
-          </article>
-          <article class="simple-card">
-            <h3>Selected VCSC Lab student awards</h3>
-            <ul>
-              <li>Best Paper Award, Korean Logistics Society Spring Conference (2023)</li>
-              <li>Grand Prize, KMAC Management Innovation Competition (2022)</li>
-              <li>Minister's Award, MOLIT / Korea Logistics Promotion Foundation Paper Competition (2021)</li>
-              <li>Best Paper Award, Korean Logistics Society Undergraduate Paper Competition (2021)</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-card">
-          <div>
-            <p class="eyebrow" style="color:#8fd5d2">Contact</p>
-            <h2>Research, policy, and academic collaboration</h2>
-            <p>
-              For research collaboration, doctoral supervision, invited talks, journal activities, and applied logistics-policy projects, use the university email or the VCSC Lab links.
-            </p>
-          </div>
-          <div class="contact-list">
-            <a href="mailto:dchoi@cau.ac.kr">dchoi@cau.ac.kr</a>
-            <a href="https://scholar.google.com/citations?user=SmdEw-MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-            <a href="https://sites.google.com/view/scmda/home" target="_blank" rel="noopener">VCSC Lab ↗</a>
-            <a href="https://sites.google.com/view/scmda/projects" target="_blank" rel="noopener">Project archive ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <span>© <span id="currentYear"></span> Donghyun Choi · Chung-Ang University</span>
-      <span>Static HTML · GitHub Pages ready</span>
-    </div>
-  </footer>
-
-  <div class="modal" id="collaboratorModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <p class="eyebrow">Co-author record</p>
-          <h3 id="modalTitle"></h3>
-        </div>
-        <button class="modal-close" id="modalClose" type="button" aria-label="Close dialog">×</button>
-      </div>
-      <ul class="modal-list" id="modalList"></ul>
-    </div>
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Donghyun Choi <span>Chung-Ang University</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
 
-  <script>
-    /* ================================================================
-       CONTENT DATA
-       Edit the arrays below to update the research website.
-       Adding publication authors automatically updates co-author cards.
-       ================================================================ */
+<main>
 
-    const SITE_DATA = {
-      researchPrograms: [
-        {
-          title: "Supply-chain network structure and performance",
-          description: "Explains how centrality, structural holes, modularity, concentration, and coordination patterns generate asymmetric effects on efficiency, effectiveness, inventory burden, and resilience.",
-          tags: ["Network theory", "SNA", "Panel models", "GEE", "Nonlinearity"]
-        },
-        {
-          title: "Global supply-chain fragmentation and modularity",
-          description: "Maps the reorganization of semiconductors, batteries, and other strategic industries through trade networks, community structures, value-chain stages, and geopolitical segmentation.",
-          tags: ["Trade networks", "Modularity", "COMTRADE", "Strategic industries", "Geoeconomics"]
-        },
-        {
-          title: "Airport, port, and air-cargo systems",
-          description: "Studies infrastructure strategy, cargo-hub competition, route and terminal networks, handling systems, port efficiency, and the policy design of specialized logistics gateways.",
-          tags: ["Air cargo", "Airport strategy", "Port efficiency", "DEA", "Transport policy"]
-        },
-        {
-          title: "Digital, platform, and sustainable logistics",
-          description: "Examines platform-versus-direct models, logistics information systems, omnichannel service design, green logistics, and technology-enabled operational flexibility.",
-          tags: ["Platforms", "Omnichannel", "Green logistics", "SEM", "Simulation"]
-        }
-      ],
+  <!-- HERO / ABOUT -->
+  <section id="about" class="hero">
+    <div class="eyebrow">Operations &amp; Supply Chain Management</div>
+    <h1>Donghyun&nbsp;Choi</h1>
+    <p class="role">Associate Professor and Department Head of International Logistics at Chung-Ang University, studying supply chains as networks — their structure, coordination, and resilience.</p>
+    <p class="affil">Department of International Logistics, Chung-Ang University · Seoul, Korea</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="https://scholar.google.com/citations?user=SmdEw-MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a class="btn" href="https://sites.google.com/view/scmda" target="_blank" rel="noopener">SCMDA Lab ↗</a>
+      <a class="btn" href="#publications">Publications</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+    <div class="interests" aria-label="Research interests">
+      <span class="chip">Supply Chain Management</span>
+      <span class="chip">Social Network Analysis</span>
+      <span class="chip">Green Operations</span>
+      <span class="chip">Innovation &amp; Open Innovation</span>
+      <span class="chip">Logistics</span>
+      <span class="chip">Air Transportation</span>
+    </div>
+  </section>
 
-      projects: [
-        {
-          title: "Port efficiency, connectivity, and alliance structure",
-          year: "2025–2026",
-          status: "Research",
-          description: "Assesses operational efficiency and investigates how liner connectivity, alliance participation, and regional conditions explain inefficiency and scale characteristics.",
-          method: "DEA · Simar–Wilson · IRS/DRS analysis"
-        },
-        {
-          title: "Arctic shipping knowledge structure",
-          year: "2025–2026",
-          status: "Research",
-          description: "Compares international and Korean research corpora to identify topic structure, spatial orientation, and underdeveloped transport and liner-shipping themes.",
-          method: "BERTopic · Cross-index bibliometrics"
-        },
-        {
-          title: "Semiconductor supply-chain structure",
-          year: "2024–2026",
-          status: "Research",
-          description: "Analyzes firm- and country-level supply-chain structure, strategic dependencies, export networks, and structural fragmentation in advanced industries.",
-          method: "Network analysis · Firm disclosures · Trade data"
-        },
-        {
-          title: "Airport cargo strategy and business-model innovation",
-          year: "2024–2025",
-          status: "Consulting",
-          description: "Develops cargo value-chain roles, revenue structures, smart and green transformation options, and implementation pathways for airport operators.",
-          method: "Benchmarking · Scenario design · Financial logic"
-        },
-        {
-          title: "Advanced logistics-specialized airport strategy",
-          year: "2025",
-          status: "Policy",
-          description: "Evaluates airport role allocation, cargo specialization, metropolitan demand, and phased development alternatives within a multi-airport system.",
-          method: "Comparative case analysis · Policy scenarios"
-        },
-        {
-          title: "Supply-chain modularity in the battery industry",
-          year: "2019–2025",
-          status: "Published",
-          description: "Investigates how battery-industry trade networks evolve across value-chain stages and how Korea is positioned in the changing global structure.",
-          method: "Social network analysis · Community detection"
-        }
-      ],
+  <!-- APPOINTMENTS + EDUCATION -->
+  <section id="cv">
+    <div class="eyebrow">Curriculum Vitae</div>
+    <h2 class="section-title">Appointments &amp; Education</h2>
+    <div class="stack">
+      <div class="row"><div class="when">2023 – present</div><div class="what">
+        <h3>Chung-Ang University, Seoul</h3>
+        <div class="sub">Associate Professor, Department of International Logistics</div>
+        <div class="sub">Department Head, Global Logistics Major</div>
+      </div></div>
+      <div class="row"><div class="when">2013 – 2023</div><div class="what">
+        <h3>Korea Aerospace University, Gyeonggi-do</h3>
+        <div class="sub">Associate Professor (2019–2023) · Assistant Professor (2013–2019)</div>
+      </div></div>
+      <div class="row"><div class="when">2012 – 2013</div><div class="what">
+        <h3>Kansas State University, Manhattan, KS</h3>
+        <div class="sub">Visiting Assistant Professor</div>
+      </div></div>
+      <div class="row"><div class="when">Ph.D. 2012</div><div class="what">
+        <h3>University of Nebraska–Lincoln</h3>
+        <div class="sub">Management — Operations &amp; Supply Chain Management</div>
+        <div class="note">Dissertation: Supply Chain Governance Mechanisms, Green Supply Chain, and Organizational Performance</div>
+      </div></div>
+      <div class="row"><div class="when">2008</div><div class="what">
+        <h3>Yonsei University, Seoul</h3>
+        <div class="sub">Ph.D. Candidacy, Operations Management</div>
+      </div></div>
+      <div class="row"><div class="when">2006</div><div class="what">
+        <h3>Yonsei University, Seoul</h3>
+        <div class="sub">M.S., Operations Management</div>
+      </div></div>
+      <div class="row"><div class="when">2004</div><div class="what">
+        <h3>Yonsei University, Seoul</h3>
+        <div class="sub">B.S., Business Administration</div>
+      </div></div>
+    </div>
+  </section>
 
-      publications: [
-        {
-          year: 2026,
-          type: "Journal article",
-          title: "Supply chain networks as service systems: an empirical analysis of industry differences in structure and coordination",
-          authors: ["Donghyun Choi", "T. Hwang", "B. Park", "et al."],
-          journal: "Service Business, 20, Article 16",
-          topics: ["Supply chain networks", "Service systems", "Coordination", "Industry differences"]
-        },
-        {
-          year: 2025,
-          type: "Journal article",
-          title: "Supply chain structure modularity in the battery industry: from social network perspective and Korea",
-          authors: ["M. Kim", "Donghyun Choi"],
-          journal: "Asia Pacific Business Review",
-          topics: ["Battery industry", "Modularity", "Social network analysis", "Korea"]
-        }
-      ],
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="eyebrow">Peer-Reviewed Research</div>
+    <h2 class="section-title">Publications</h2>
+    <div class="pub-toolbar">
+      <span class="count" id="pubCount"></span>
+      <div class="filter-group">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="intl">International</button>
+        <button class="filter" data-filter="kor">Korean</button>
+      </div>
+    </div>
+    <div id="pubList"></div>
+    <p class="pub-note">Showing publications from the last five years. The complete list, including earlier work and up-to-date
+      citation metrics, is on Google&nbsp;Scholar.
+      <span style="display:inline-flex;margin-top:10px">
+        <a class="btn" href="https://scholar.google.com/citations?user=SmdEw-MAAAAJ&hl=en" target="_blank" rel="noopener">View full publication list on Google&nbsp;Scholar ↗</a>
+      </span>
+    </p>
+  </section>
 
-      methods: [
-        "Social Network Analysis",
-        "Data Envelopment Analysis",
-        "Simar–Wilson Regression",
-        "Structural Equation Modeling",
-        "BERTopic",
-        "Panel and GEE Models",
-        "Conjoint Analysis",
-        "Simulation",
-        "Policy Benchmarking",
-        "Trade-network Analysis"
-      ]
-    };
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="eyebrow">Funded &amp; Commissioned</div>
+    <h2 class="section-title">Research &amp; Consulting Projects</h2>
+    <div id="projList"></div>
+  </section>
 
-    const MY_NAME = "Donghyun Choi";
+  <!-- SERVICE -->
+  <section id="service">
+    <div class="eyebrow">Editorial &amp; Professional</div>
+    <h2 class="section-title">Service</h2>
+    <div class="service-grid">
+      <div class="svc">
+        <h3>Editorial Roles</h3>
+        <ul>
+          <li><strong>Editor-in-Chief</strong>, Journal of Logistics Research — Korean Logistics Society <em>(current)</em></li>
+          <li><strong>Former Editor-in-Chief</strong>, Journal of the Korean Society of Supply Chain Management</li>
+          <li><strong>Associate Editor</strong> (Manufacturing &amp; Service Operations Management), Korean Management Review — KASBA</li>
+          <li>Editorial Board, Korean Logistics Science &amp; Technology Society</li>
+          <li>Editorial Board, Korean Society of Service &amp; Operations Management</li>
+          <li>Editorial Board, Association for Global Business Administration</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <h3>Professional Memberships</h3>
+        <ul>
+          <li>Korean Production &amp; Operations Management Society (KOPOMS)</li>
+          <li>Korean Logistics Society</li>
+          <li>Korean Society of Supply Chain Management (KSCM)</li>
+          <li>Korean Logistics Science &amp; Technology Society (KLST)</li>
+          <li>Association for Global Business Administration</li>
+          <li>Korea Service Management Society</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    const researchGrid = document.getElementById("researchGrid");
-    const projectGrid = document.getElementById("projectGrid");
-    const publicationList = document.getElementById("publicationList");
-    const publicationSearch = document.getElementById("publicationSearch");
-    const publicationYear = document.getElementById("publicationYear");
-    const collaboratorGrid = document.getElementById("collaboratorGrid");
-    const methodCloud = document.getElementById("methodCloud");
-    const modal = document.getElementById("collaboratorModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalList = document.getElementById("modalList");
+  <!-- BOOKS -->
+  <section id="books">
+    <div class="eyebrow">Authored &amp; Translated</div>
+    <h2 class="section-title">Books</h2>
+    <div class="book">
+      <div class="spine"></div>
+      <div class="bd">
+        <div class="t">Principles of Logistics Management <span style="font-weight:400;font-style:italic;color:var(--ink-faint)">(2026)</span></div>
+        <div class="a">Moon, I. K., Shin, Y. C., Jung, Y. J., &amp; Choi, D. — co-author</div>
+        <div class="p">Subtitle: Global Supply Chain Optimization Strategies in the Age of Digital Transformation · Kyomunsa · 604 pp. · ISBN 9788936327743</div>
+      </div>
+    </div>
+    <div class="book">
+      <div class="spine"></div>
+      <div class="bd">
+        <div class="t">Insight Management through the Humanities and Sciences: K-Management Becomes the Global Standard <span style="font-weight:400;font-style:italic;color:var(--ink-faint)">(2nd ed.)</span></div>
+        <div class="a">Lee, S. H., Kim, Y. S., Choi, D., Lee, P. S., Lee, S. H., et al. — co-author</div>
+        <div class="p">Booksaes Publishing</div>
+      </div>
+    </div>
+    <div class="book">
+      <div class="spine"></div>
+      <div class="bd">
+        <div class="t">Operations and Supply Chain Management <span style="font-weight:400;font-style:italic;color:var(--ink-faint)">(2nd Korean ed., 2022)</span></div>
+        <div class="a">Collier, D. A. &amp; Evans, J. R. — translated by Min, Moon, Jung, Choi, Rha &amp; Nam</div>
+        <div class="p">Choa Publishing</div>
+      </div>
+    </div>
+  </section>
 
-    function escapeHtml(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
+  <!-- NEWS -->
+  <section id="news">
+    <div class="eyebrow">Media &amp; Press</div>
+    <h2 class="section-title">News</h2>
+    <div id="newsList"></div>
+  </section>
 
-    function renderResearchPrograms() {
-      researchGrid.innerHTML = SITE_DATA.researchPrograms.map((item, index) => `
-        <article class="research-card" data-index="${String(index + 1).padStart(2, "0")}">
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.description)}</p>
-          <div class="tag-list">
-            ${item.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="eyebrow">Get in Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="stack">
+      <div class="contact-line"><div class="k">Affiliation</div><div>Department of International Logistics, Chung-Ang University, Seoul, Korea</div></div>
+      <div class="contact-line"><div class="k">Research lab</div><div><a href="https://sites.google.com/view/scmda" target="_blank" rel="noopener">SCMDA Lab — sites.google.com/view/scmda ↗</a></div></div>
+      <div class="contact-line"><div class="k">Faculty page</div><div><a href="https://log.cau.ac.kr/am/pr-in01.php?pro_idx=13" target="_blank" rel="noopener">log.cau.ac.kr ↗</a></div></div>
+      <div class="contact-line"><div class="k">Scholar</div><div><a href="https://scholar.google.com/citations?user=SmdEw-MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile ↗</a></div></div>
+      <div class="contact-line"><div class="k">Email</div><div><a href="mailto:dchoi@cau.ac.kr">dchoi@cau.ac.kr</a></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="yr"></span> Donghyun Choi · Chung-Ang University · Seoul, Korea</footer>
+
+<script>
+/* ============================================================
+   PUBLICATIONS — edit here to update the site.
+   type: "intl" (English/international) or "kor" (Korean journal)
+   Newest years first; order within a year is preserved.
+   ============================================================ */
+const PUBLICATIONS = [
+ {y:2026,type:"intl",authors:"Choi, D., Hwang, T., Park, B., & Lee, S. H.",title:"Supply chain networks as service systems: an empirical analysis of industry differences in structure and coordination",venue:"Service Business, 20(3), 16"},
+ {y:2026,type:"intl",authors:"Park, D., Choi, D., Kim, M., & Song, B.",title:"Are consumers willing to pay more for eco-packaging? Insights from LDA and conjoint analysis",venue:"Systems, 14(2), 128"},
+ {y:2026,type:"intl",authors:"El Aissoug, C., Kim, T. Y., Choi, H., & Choi, D. H.",title:"Revisiting the concept of decent work: work values and job satisfaction in the era of Logistics 4.0",venue:"International Journal of Physical Distribution & Logistics Management, 1–29"},
+ {y:2026,type:"kor",authors:"Heo, J. W., Hwang, Y. E., & Choi, D.",title:"Hierarchical network structure analysis of semiconductor supply chain restructuring: before and after supply-chain risk",venue:"Journal of the Korean Society of Supply Chain Management, 26(1), 59–70"},
+ {y:2026,type:"kor",authors:"Kim, M. S., & Choi, D.",title:"The effect of global e-commerce logistics and payment infrastructure on customer response",venue:"Journal of Logistics Research, 34(1), 55–72"},
+
+ {y:2025,type:"intl",authors:"Chung, S., Kim, H., & Choi, D.",title:"Impacts of internal and external uncertainties on logistics service flexibility in cross-border e-commerce logistics",venue:"Systems, 13(12), 1082"},
+ {y:2025,type:"intl",authors:"Kim, M. S., & Choi, D.",title:"Supply chain structure modularity in the battery industry: a social network perspective",venue:"Asia Pacific Business Review, 1–21"},
+ {y:2025,type:"kor",authors:"Lee, B., Choi, D., & Kim, C.",title:"Team knowledge-sharing in virtual teams: evidence from virtual R&D teams in South Korea",venue:"Korean Management Review, 54(6), 1779–1801"},
+ {y:2025,type:"kor",authors:"Kim, J. H., Jung, J. H., & Choi, D.",title:"Risk perception priorities in the autonomous vessel environment: shipowner vs. insurer perspectives",venue:"Journal of Management Consulting Research, 25(5), 329–339"},
+ {y:2025,type:"kor",authors:"Jung, H. Y., Eo, J. K., & Choi, D.",title:"Analysis of key factors for building a secondary battery supply chain using AHP",venue:"Journal of Logistics Research, 33(5), 83–95"},
+ {y:2025,type:"kor",authors:"Lim, H. J., & Choi, D.",title:"An empirical study on measures to revitalize the bonded factory system",venue:"Korea Trade Review, 50(5), 21–39"},
+ {y:2025,type:"kor",authors:"Yoo, J. W., & Choi, D.",title:"ESG evaluation indicators and strategic implications in the semiconductor supply chain",venue:"Journal of Logistics Research, 173–181"},
+ {y:2025,type:"kor",authors:"Seo, Y. S., & Choi, D.",title:"Container service network analysis under alliance restructuring using SNA: Gemini Cooperation",venue:"Korean Management Review, 54(5), 1081–1108"},
+ {y:2025,type:"kor",authors:"Kim, K. B., Choi, M. J., & Choi, D.",title:"Responses to the EU corporate sustainability due diligence directive: global chemical vs. Korean firms",venue:"Journal of Logistics Research, 33(3), 63–79"},
+ {y:2025,type:"kor",authors:"Jung, S. W., & Choi, D.",title:"Freight volume analysis of Daegu–Gyeongbuk for potential cargo flight demand at the Integrated New Airport",venue:"Journal of Logistics Research, 17–29"},
+
+ {y:2024,type:"intl",authors:"Li, X., Choi, D., Han, J. H., Lai, P. L., & Liu, Y.",title:"Navigating Asia’s sustainable growth trajectory: a cross-regional comparative analysis",venue:"Environmental Science and Pollution Research, 31(59), 66683–66701"},
+ {y:2024,type:"intl",authors:"Kim, S., Choi, D., & Nam, H.",title:"Enhancing flight attendants’ well-being: social exchange relationships and job crafting",venue:"Service Business, 18(3), 503–522"},
+ {y:2024,type:"intl",authors:"El Aissoug, C., Kim, T. Y., Wang, X. Q., & Choi, D. H.",title:"Cross-cultural determinants of e-commerce adoption: logistics service quality and payment driver",venue:"Journal of Retailing and Consumer Services, 81, 104033"},
+ {y:2024,type:"intl",authors:"El Aissoug, C., Kim, T. Y., Kang, S. G., Choi, D. H., & Wang, X.",title:"Sustainability of the crowdsourced online food delivery ecosystem: evidence from South Korea",venue:"Journal of the Korean Society of Supply Chain Management, 24(3), 45–59"},
+ {y:2024,type:"kor",authors:"Park, S. C., Choi, D., & Jung, S. W.",title:"Digital capability and export performance of SMEs: the moderating effect of technostress",venue:"Korea Trade Review, 49(5), 79–99"},
+ {y:2024,type:"kor",authors:"Shin, J. W., & Choi, D.",title:"Effect of global supply chain shocks on the import price index",venue:"Journal of the Korean Society of Supply Chain Management, 24(2), 19–27"},
+ {y:2024,type:"kor",authors:"Yoon, B. Y., & Choi, D.",title:"Acceptance of urban drone logistics services via text mining of YouTube comments",venue:"Korean Production and Operations Management Society Journal, 35(3), 337–353"},
+ {y:2024,type:"kor",authors:"Shin, J. W., & Choi, D.",title:"Air cargo networks of major Northeast Asian airports for passenger and freighter aircraft (SNA)",venue:"Journal of the Korean Society of Supply Chain Management, 24(1), 51–60"},
+ {y:2024,type:"kor",authors:"Kim, H. H., & Choi, D.",title:"Building international e-commerce supply chains under external logistics uncertainty: a case study",venue:"Journal of Logistics Research, 31–42"},
+
+ {y:2023,type:"intl",authors:"Choi, D., & Park, D. H.",title:"Factors affecting air freight rates using text mining: LA and Frankfurt routes",venue:"Journal of Korea Society of Industrial Information Systems, 28(3), 69–87"},
+ {y:2023,type:"kor",authors:"Kim, M. S., & Choi, D.",title:"Supply chain analysis of internal-combustion and electric vehicles using network analysis",venue:"Journal of Logistics Research, 17–29"},
+ {y:2023,type:"kor",authors:"Nam, H. J., Choi, D., & Lee, B.",title:"Air-to-sea modal shift in cross-border e-commerce reverse purchasing: a conjoint analysis",venue:"Journal of Logistics Research, 31(3), 1–12"},
+ {y:2023,type:"kor",authors:"Kim, H. H., & Choi, D.",title:"Factors attracting Sea&Air transshipment cargo to Incheon Port from China e-commerce volumes",venue:"Korean Production and Operations Management Society Journal, 34(2), 259–275"},
+
+ {y:2022,type:"intl",authors:"Choi, D., Song, B., Park, D., & Lee, S.",title:"Keyword trends in the aviation industry during COVID-19 using text mining",venue:"Journal of Korea Society of Industrial Information Systems, 27(2), 115–128"},
+ {y:2022,type:"kor",authors:"Choi, D., Pyun, J. B., & Kim, S. B.",title:"A logistics service evaluation framework from a service-purchasing perspective",venue:"Korean Production and Operations Management Society Journal, 33(3)"},
+ {y:2022,type:"kor",authors:"Lim, S. H., Kim, M. S., Choi, D., Song, B., & Park, K. T.",title:"Core topics in green logistics using LDA",venue:"Korean Production and Operations Management Society Journal, 33(3), 463–479"},
+ {y:2022,type:"kor",authors:"Lee, W. S., Choi, D., Kim, J. S., & Moon, G. R.",title:"Effect of hazardous-materials transport information systems on ESG performance",venue:"Journal of Logistics Research, 30(4), 25–42"},
+ {y:2022,type:"kor",authors:"Kim, J. S., Lee, K. Y., Cho, M. S., & Choi, D.",title:"Port disruption vulnerability: a network perspective",venue:"Korean Production and Operations Management Society Journal, 33(1), 139–153"},
+
+ {y:2021,type:"intl",authors:"Lee, S. M., & Choi, D.",title:"Supply chain governance mechanisms, green supply chain management, and organizational performance",venue:"Sustainability, 13(23), 13146"},
+ {y:2021,type:"intl",authors:"Kim, J., Kim, M., Im, S., & Choi, D.",title:"Competitiveness of e-commerce firms through ESG logistics",venue:"Sustainability, 13(20), 11548"},
+ {y:2021,type:"kor",authors:"Lee, W. S., Choi, D., & Kim, J. S.",title:"User acceptance of mobile transportation management systems (TAM)",venue:"Journal of Korea Society of Industrial Information Systems, 26(3), 59–69"},
+ {y:2021,type:"kor",authors:"Kim, H. H., & Choi, D.",title:"Supply network characteristics by component function in the Korean automotive industry",venue:"Korean Production and Operations Management Society Journal, 32(4), 317–334"},
+ {y:2021,type:"kor",authors:"Kim, H. H., Choi, D., Lee, H. S., & Chae, J. J.",title:"A joint-entry model for shippers and logistics firms in overseas e-commerce: U.S. market case",venue:"Journal of Logistics Research, 1–16"},
+
+ {y:2020,type:"intl",authors:"Lee, K., Chae, J., Song, B., & Choi, D.",title:"A model for sustainable courier services: vehicle routing with exclusive lanes",venue:"Sustainability, 12(3), 1077"},
+ {y:2020,type:"kor",authors:"Choi, D. H., & Park, D. H.",title:"Impact of job crafting on person–job fit and job satisfaction: LCC airline ground staff",venue:"Journal of Korea Society of Industrial Information Systems, 25(6), 55–67"},
+ {y:2020,type:"kor",authors:"Seo, Y. W., Choi, D., Song, B., Rha, J. S., & Park, S. Y.",title:"Behavioral effects on win-win supply chains: multi-player game and bio-signal platform",venue:"Journal of the Korean Society of Supply Chain Management, 20(3), 27–39"},
+ {y:2020,type:"kor",authors:"Her, J. A., Choi, D., & Song, B.",title:"The efficiency of single and multi-airport systems: a data envelopment analysis",venue:"Korean Production and Operations Management Society"},
+
+ {y:2019,type:"intl",authors:"Jang, S. H., Lee, S. M., Kim, T., & Choi, D.",title:"Planting and harvesting innovation: an analysis of Samsung Electronics",venue:"International Journal of Quality Innovation, 5(1), 7"},
+ {y:2019,type:"intl",authors:"Choi, D., Noh, Y., & Rha, J. S.",title:"Work pressure and burnout effects on emergency room operations: a system dynamics approach",venue:"Service Business, 1–24"},
+ {y:2019,type:"kor",authors:"Chae, J. J., Choi, D., Song, B., Kim, J. S., & Kim, M. H.",title:"Logistics network optimization for flow-type distribution centers: a case-based study",venue:"Journal of Logistics Research, 85–99"},
+
+ {y:2018,type:"intl",authors:"Song, B., & Choi, D.",title:"Dynamic capability of the firm as a driver of green supply chain management implementation",venue:"Sustainability, 10(7), 2539"},
+ {y:2018,type:"intl",authors:"Choi, D., & Song, B.",title:"Exploring technological trends in logistics: topic modeling-based patent analysis",venue:"Sustainability, 10(8), 2810"},
+ {y:2018,type:"kor",authors:"Lee, H. S., Choi, D., Choi, S. H., & Kim, J. S.",title:"A business model analysis of the Vietnamese logistics industry",venue:"Journal of Logistics Research, 1–22"},
+ {y:2018,type:"kor",authors:"Lee, H. S., Seo, M. S., Choi, D., & Choi, S. H.",title:"Factors affecting omni-channel adoption and firm performance",venue:"Journal of Logistics Research, 131–146"},
+ {y:2018,type:"kor",authors:"Lee, H. S., Choi, D., Chae, J. J., & Choi, S. H.",title:"Overseas expansion via alliances between large and SME logistics firms",venue:"Journal of Logistics Research, 26(4), 69–87"},
+
+ {y:2017,type:"intl",authors:"Lee, S. M., Noh, Y., Choi, D., & Rha, J. S.",title:"Environmental policy performances for sustainable development: ISO 14001 certification",venue:"Corporate Social Responsibility and Environmental Management, 24(2), 108–120"},
+ {y:2017,type:"kor",authors:"Choi, D., & Hwang, S.",title:"Uncertainties and supplier integration in new product development",venue:"Korean Production and Operations Management Society Journal, 28(4), 309–335"},
+ {y:2017,type:"kor",authors:"Choi, D., Kim, B. J., & Her, J. W.",title:"Performance of major multi-airport systems worldwide: organizational operating forms",venue:"Journal of Logistics Research, 181–194"},
+ {y:2017,type:"kor",authors:"Lee, H. S., Choi, D., Jung, D. Y., & Kim, J. S.",title:"Revitalizing cargo transport at small/medium regional airports through air network analysis",venue:"Journal of Logistics Research, 83–100"},
+ {y:2017,type:"kor",authors:"Noh, Y., Choi, D., Jung, W. H., & Lee, B. H.",title:"Firm growth speed and typology of mid-sized enterprises: sales and employment",venue:"Journal of Logistics Research, 1–13"},
+
+ {y:2016,type:"intl",authors:"Choi, D.",title:"A zero-one goal programming model to use financial resources",venue:"International Journal of Advanced Logistics, 5(1), 44–56"},
+ {y:2016,type:"kor",authors:"Noh, Y., Choi, D., Jung, W. H., & Lee, B. H.",title:"Characteristics of mid-sized enterprise types by export activity",venue:"Korean Production and Operations Management Society Journal, 27(3), 369–381"},
+ {y:2016,type:"kor",authors:"Lee, H. S., Choi, D., Her, J. W., & Kim, H. K.",title:"A linkage model between Korean SMEs entering China and pan-Korean logistics firms",venue:"Journal of Logistics Research, 24(1)"},
+
+ {y:2015,type:"intl",authors:"Choi, D., & Hwang, T.",title:"The impact of green supply chain management practices on firm performance: collaborative capability",venue:"Operations Management Research, 8(3), 69–83"},
+ {y:2015,type:"intl",authors:"Jang, S. H., Kim, T., & Choi, D.",title:"Internal knowledge broker and diversification: Korean management research institutions",venue:"International Journal of Knowledge Management Studies, 6(4), 363–375"},
+ {y:2015,type:"kor",authors:"Rha, J. S., & Choi, D. H.",title:"Bibliometric network analysis on low cost carrier research",venue:"Journal of the Korean Society for Aviation and Aeronautics, 23(1), 14–23"},
+ {y:2015,type:"kor",authors:"Noh, Y., Jung, W. H., & Choi, D.",title:"Standardization education status and its effect on firm performance",venue:"Journal of Technology Innovation, 23(1), 37–60"},
+
+ {y:2014,type:"intl",authors:"Lee, S. M., Noh, Y., Choi, D., & Rha, J. S.",title:"The effect of ISO 14001 on equity structure",venue:"Industrial Management & Data Systems, 114(6), 979–991"},
+ {y:2014,type:"intl",authors:"Choi, D.",title:"Market orientation and green supply chain management implementation",venue:"International Journal of Advanced Logistics, 3(1–2), 1–9"},
+ {y:2014,type:"kor",authors:"Rha, J. S., & Choi, D.",title:"A meta-analysis of supply chain integration and supply chain agility",venue:"Journal of Logistics Research, 22(2), 65–79"},
+
+ {y:2013,type:"intl",authors:"Lee, S. M., Rha, J. S., Choi, D., & Noh, Y.",title:"Pressures affecting green supply chain performance",venue:"Management Decision, 51(8), 1753–1768"},
+ {y:2013,type:"intl",authors:"Noh, Y., Choi, D., Rha, J. S., & Suh, Y.",title:"Supply contract intelligence: stockout and overstock experiences via system dynamics",venue:"Journal of Intelligence and Information Systems, 19(2), 21–38"},
+ {y:2013,type:"kor",authors:"Rha, J. S., & Choi, D.",title:"Using the AHP to determine best practices for green supply chain management",venue:"Journal of Logistics Research, 35–50"},
+
+ {y:2012,type:"intl",authors:"Lee, S. M., Kim, S. T., & Choi, D.",title:"Green supply chain management and organizational performance",venue:"Industrial Management & Data Systems, 112(8), 1148–1180"},
+ {y:2012,type:"intl",authors:"Lee, S. M., Hwang, T., & Choi, D.",title:"Open innovation in the public sector of leading countries",venue:"Management Decision, 50(1), 147–162"},
+
+ {y:2011,type:"intl",authors:"Olson, D. L., Lee, S. H., Choi, D., & Rha, J. S.",title:"Open source software development in enterprise information systems",venue:"Production and Inventory Management Journal, 47(2), 45"},
+ {y:2011,type:"intl",authors:"Lee, S. H., Trimi, S., Choi, D., & Rha, J. S.",title:"Proprietary ERP vs. open source ERP modules on the value chain",venue:"International Journal of Information and Decision Sciences, 3(1), 26–38"},
+
+ {y:2009,type:"kor",authors:"Choi, D., Kim, T. H., & Choi, S. M.",title:"The dynamic phenomena of service productivity",venue:"Korean Production and Operations Management Society Journal, 20(2), 3–29"},
+
+ {y:2008,type:"kor",authors:"Kim, T. H., Moon, S. A., Kim, W. S., & Choi, D.",title:"Trend analysis of domestic logistics research and future tasks",venue:"Journal of Logistics Research, 5–15"},
+ {y:2008,type:"kor",authors:"Kim, T. H., Moon, S. A., Choi, S. M., & Choi, D.",title:"Dynamic characteristics of price competition under duopoly: B2B transactions",venue:"Journal of Logistics Research, 17–33"},
+
+ {y:2007,type:"kor",authors:"Kim, T. H., Park, J. H., Choi, D., & Kim, I. H.",title:"A system dynamics approach to return contracts in supply chains",venue:"Korean System Dynamics Review, 8(1), 173–186"},
+];
+
+/* ============================================================
+   NEWS / PRESS — add articles here (from your Google Doc).
+   Each: {date, title, outlet, url}. Leave [] to show a placeholder.
+   ============================================================ */
+const NEWS = [
+ // { date:"2026", title:"Article headline", outlet:"Publication name", url:"https://..." },
+];
+// Source document for press coverage (linked from the News section until items are added above)
+const NEWS_DOC = "https://docs.google.com/document/d/1lGulUzq7mFbZXYlQyCnk5PES2dkT9iarmTJFlCdU68s/edit?tab=t.0";
+
+/* ============================================================
+   PROJECTS — recent shown; older folded into a details block.
+   ============================================================ */
+const PROJECTS = {
+ "Ongoing":["Structural analysis of the semiconductor supply chain (2024–2026)"],
+ "2024":["Ground-handling equipment efficiency consulting, Incheon International Airport","Non-scheduled service demand study, Gyeongju–Pohang Airport","Post-COVID mid/long-term development strategy, Incheon Airport (IIAC, 2022–2024)"],
+ "2023":["Logistics cost estimation & integrated system for the Northwestern Islands","Feasibility of Korean logistics firms entering Indonesia","Shipper–carrier cooperation for shipping-sector carbon reduction"],
+ "2022":["Gadeokdo New Airport preliminary feasibility (MOLIT, 2021–2022)","Eco-friendly packaging & competitiveness in e-commerce: ESG view","Dhaka Int'l Airport heliport design feasibility (Bangladesh)","Smart logistics & e-commerce promotion strategy","Specialized air-logistics base, Muan International Airport"],
+};
+const PROJECTS_OLD = {
+ "2021":["Process-based logistics firm evaluation framework","Singapore e-commerce joint shipper–logistics entry consulting","Future development of the National Integrated Logistics Information Center"],
+ "2020":["Simulation-based omni-channel service system design","Win-win supply chain network formation: game + bio-signal platform","U.S. e-commerce market entry feasibility","Military decision support model","Thai market entry feasibility for Korean logistics firms","Incheon Airport FDI investment review","Attracting aircraft manufacturers via regional airports"],
+ "2019":["Incheon International Airport operating manuals","Ghana inland container depot (ICD) feasibility","Military drone operations system plan","Daegu–Gyeongbuk Integrated New Airport necessity & direction","Daegu–Gyeongbuk logistics-specialized airport basic concept"],
+ "2018":["Logistics network analysis & urban delivery routing for integrated DCs","Vietnam entry: integrated logistics center site selection","Large–SME alliance overseas expansion","Industry-level supply chain structures via big data","Technological innovation in logistics via data analytics (KAU)"],
+ "2017":["Vietnam land-transport market entry (road, coastal, parcel, 3PL)","Vietnam joint entry (Lab2Market, LogisAll)","Indonesia market entry strategy","National air navigation safety facility improvement","Gyeongbuk Airport revitalization","Airport & air-logistics revitalization strategy"],
+ "2016":["Distribution-efficiency logistics development","Ukraine logistics market cooperation","Incheon Airport mid/long-term strategy (IIAC)","Military logistics innovation via UAV technology","Unmanned military logistics system (NIPA)","International logistics directory, Vietnam (KMI)"],
+ "2015":["Korea SME–pan-Korean logistics linkage model, China (KMI)","Air cargo security system improvement (IIAC)","Efficient regional airport network strategy (KAC)","Airport & air-logistics revitalization (KAC)","North Korean military railway infrastructure (KNDU)","Pan-Korean logistics system for SMEs entering China (KMI)","International logistics directory (KMI)"],
+ "2014":["Vietnam logistics center feasibility (Sebang)","Logistics center business model, Incheon Airport complex","Mid-sized enterprise typology analysis (KIAT)","Logistics center construction planning (Eusu)","Economic analysis of international air traffic rights (MOLIT)"],
+ "2013":["Private R&D support policy directions (KOITA)","Mid-sized enterprise in-depth study within standardization data project (KTIS)"],
+};
+
+/* ---------- RENDER ---------- */
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+const RECENT_YEARS = 5;                       // show this many most-recent years
+const CUTOFF_YEAR = new Date().getFullYear() - (RECENT_YEARS - 1);
+
+function renderPubs(filter='all'){
+  const list = document.getElementById('pubList');
+  const matched = PUBLICATIONS.filter(p => filter==='all' || p.type===filter);
+  const items = matched.filter(p => p.y >= CUTOFF_YEAR);
+  const hidden = matched.length - items.length;
+  const scope = filter!=='all' ? ' · '+(filter==='intl'?'international':'Korean') : '';
+  document.getElementById('pubCount').textContent =
+    items.length + ' publications since ' + CUTOFF_YEAR + scope +
+    (hidden>0 ? '  ·  ' + hidden + ' earlier on Google Scholar' : '');
+  const byYear = {};
+  items.forEach(p => (byYear[p.y] ||= []).push(p));
+  const years = Object.keys(byYear).sort((a,b)=>b-a);
+  list.innerHTML = years.map(y => `
+    <div class="pub-year">
+      <div class="yr">${y}</div>
+      ${byYear[y].map(p => `
+        <div class="pub">
+          <span class="tag ${p.type}">${p.type==='intl'?'Intl':'KOR'}</span>
+          <div class="meta">
+            <div class="title">${esc(p.title)}</div>
+            <div class="authors">${esc(p.authors)}</div>
+            <div class="venue">${esc(p.venue)}</div>
           </div>
-        </article>
-      `).join("");
+        </div>`).join('')}
+    </div>`).join('');
+}
+document.querySelectorAll('.filter').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderPubs(b.dataset.filter);
+  });
+});
+renderPubs();
+
+function projBlock(obj){
+  return Object.entries(obj).map(([yr,items])=>`
+    <div class="proj-year">
+      <div class="yr">${yr}</div>
+      <ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+document.getElementById('projList').innerHTML =
+  projBlock(PROJECTS) +
+  `<details class="proj-more"><summary>Show earlier projects (2013–2021)</summary>${projBlock(PROJECTS_OLD)}</details>`;
+
+const newsList = document.getElementById('newsList');
+if(NEWS.length===0){
+  newsList.innerHTML = `<div class="news-empty">
+    Press and media coverage is collected here.
+    <div style="margin-top:14px"><a class="btn" href="${NEWS_DOC}" target="_blank" rel="noopener" style="display:inline-flex">Read press coverage ↗</a></div>
+    <div style="margin-top:12px;font-size:13px">Individual articles can be listed inline once the source is shared — add them to the <code>NEWS</code> array in this file.</div>
+  </div>`;
+}else{
+  newsList.innerHTML = NEWS.map(n=>`
+    <div class="news-item">
+      <div class="nt">${n.url?`<a href="${n.url}" target="_blank" rel="noopener" style="color:var(--accent-deep);text-decoration:none">${esc(n.title)} ↗</a>`:esc(n.title)}</div>
+      <div class="nm">${esc([n.outlet,n.date].filter(Boolean).join(' · '))}</div>
+    </div>`).join('');
+}
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* scroll-spy nav */
+const navLinks = [...document.querySelectorAll('nav a')];
+const secs = navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id='#'+e.target.id;
+      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
     }
-
-    function renderProjects() {
-      projectGrid.innerHTML = SITE_DATA.projects.map(project => `
-        <article class="project-card">
-          <div class="project-top">
-            <span class="status">${escapeHtml(project.status)}</span>
-            <span class="project-year">${escapeHtml(project.year)}</span>
-          </div>
-          <h3>${escapeHtml(project.title)}</h3>
-          <p>${escapeHtml(project.description)}</p>
-          <div class="method">${escapeHtml(project.method)}</div>
-        </article>
-      `).join("");
-    }
-
-    function authorMarkup(authors) {
-      return authors.map(name => {
-        const className = name === MY_NAME ? "author-me" : "";
-        return `<span class="${className}">${escapeHtml(name)}</span>`;
-      }).join(", ");
-    }
-
-    function visibleCoauthors(authors) {
-      return authors.filter(name => name !== MY_NAME && name.toLowerCase() !== "et al.");
-    }
-
-    function renderPublications() {
-      const term = publicationSearch.value.trim().toLowerCase();
-      const year = publicationYear.value;
-
-      const filtered = SITE_DATA.publications
-        .filter(pub => year === "all" || String(pub.year) === year)
-        .filter(pub => {
-          if (!term) return true;
-          const haystack = [pub.title, pub.journal, pub.type, ...pub.authors, ...pub.topics].join(" ").toLowerCase();
-          return haystack.includes(term);
-        })
-        .sort((a, b) => b.year - a.year);
-
-      if (!filtered.length) {
-        publicationList.innerHTML = `<div class="empty-state">No publication matches the current filter.</div>`;
-        return;
-      }
-
-      publicationList.innerHTML = filtered.map(pub => `
-        <article class="publication">
-          <div>
-            <div class="pub-year">${pub.year}</div>
-            <div class="pub-type">${escapeHtml(pub.type)}</div>
-          </div>
-          <div>
-            <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
-            <div class="pub-authors">${authorMarkup(pub.authors)}</div>
-            <div class="pub-journal"><em>${escapeHtml(pub.journal)}</em></div>
-            <div class="pub-coauthors">
-              ${visibleCoauthors(pub.authors).map(name => `<span class="coauthor-chip">Co-author: ${escapeHtml(name)}</span>`).join("")}
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function populateYearFilter() {
-      const years = [...new Set(SITE_DATA.publications.map(pub => pub.year))].sort((a, b) => b - a);
-      publicationYear.insertAdjacentHTML("beforeend", years.map(year => `<option value="${year}">${year}</option>`).join(""));
-    }
-
-    function getCollaborators() {
-      const map = new Map();
-      SITE_DATA.publications.forEach(pub => {
-        visibleCoauthors(pub.authors).forEach(name => {
-          if (!map.has(name)) map.set(name, []);
-          map.get(name).push(pub);
-        });
-      });
-      return [...map.entries()]
-        .map(([name, publications]) => ({ name, publications }))
-        .sort((a, b) => b.publications.length - a.publications.length || a.name.localeCompare(b.name));
-    }
-
-    function renderCollaborators() {
-      const collaborators = getCollaborators();
-      if (!collaborators.length) {
-        collaboratorGrid.innerHTML = `<div class="empty-state">Add structured author names to the publication data to generate co-author records.</div>`;
-        return;
-      }
-
-      collaboratorGrid.innerHTML = collaborators.map((person, index) => `
-        <article class="collaborator-card">
-          <strong>${escapeHtml(person.name)}</strong>
-          <span>${person.publications.length} selected publication${person.publications.length === 1 ? "" : "s"}</span>
-          <button type="button" data-collaborator-index="${index}">View shared work →</button>
-        </article>
-      `).join("");
-
-      collaboratorGrid.querySelectorAll("button[data-collaborator-index]").forEach(button => {
-        button.addEventListener("click", () => openCollaboratorModal(collaborators[Number(button.dataset.collaboratorIndex)]));
-      });
-    }
-
-    function openCollaboratorModal(person) {
-      modalTitle.textContent = person.name;
-      modalList.innerHTML = person.publications.map(pub => `
-        <li><strong>${pub.year}</strong> · ${escapeHtml(pub.title)}<br><span style="color:var(--muted)">${escapeHtml(pub.journal)}</span></li>
-      `).join("");
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-      document.getElementById("modalClose").focus();
-    }
-
-    function closeModal() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-    }
-
-    function renderMethods() {
-      methodCloud.innerHTML = SITE_DATA.methods.map(method => `<span class="tag">${escapeHtml(method)}</span>`).join("");
-    }
-
-    function setTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      localStorage.setItem("academic-site-theme", theme);
-    }
-
-    const savedTheme = localStorage.getItem("academic-site-theme");
-    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
-    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark");
-
-    document.getElementById("themeButton").addEventListener("click", () => {
-      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    });
-
-    document.getElementById("printButton").addEventListener("click", () => window.print());
-
-    const menuButton = document.getElementById("menuButton");
-    const navigation = document.getElementById("primary-navigation");
-    menuButton.addEventListener("click", () => {
-      const open = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(open));
-    });
-    navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    }));
-
-    publicationSearch.addEventListener("input", renderPublications);
-    publicationYear.addEventListener("change", renderPublications);
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
-
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
-
-    renderResearchPrograms();
-    renderProjects();
-    populateYearFilter();
-    renderPublications();
-    renderCollaborators();
-    renderMethods();
-  </script>
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+</script>
 </body>
 </html>
